@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ian Flach, Georgia Tech aerospace engineering student. Independent builds, autonomous flight, optical experiments and astrophotography.">
+<meta name="author" content="Ian Flach">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ian Flach | Aerospace Engineering">
+<meta property="og:description" content="Explore a simulated glider flight, see air move through a schlieren setup and browse my astrophotography.">
+<meta name="theme-color" content="#0b1320">
+<title>Ian Flach | Aerospace Engineering</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="flight.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#projects">Skip to projects</a>
+<canvas id="airway" aria-hidden="true"></canvas>
+<div class="navigator" id="navigator" role="navigation" aria-label="Portfolio sections" inert>
+<div class="wrap nav-inner">
+<a href="#top" class="home-mark" aria-label="Ian Flach, back to top"><svg viewBox="0 0 72 36" fill="currentColor" aria-hidden="true"><path d="M1 18 Q6 13 16 12 L33 11 Q34 3 36 2 Q38 3 39 11 L56 12 Q66 13 71 18 Q58 16 49 17 L38 18 L37 26 L45 32 Q36 36 27 32 L35 26 L34 18 L23 17 Q14 16 1 18Z"/></svg><span>Ian Flach</span></a>
+<div class="wayfinder">
+<span id="section-number" aria-hidden="true"></span>
+<label class="select"><span class="sr">Go to section</span>
+<select id="section-list">
+<optgroup label="Engineering">
+<option value="morphing-wing">Soaring drone</option>
+<option value="schlieren">Schlieren imaging</option>
+<option value="ddp">Glider DDP</option>
+<option value="soaring">Flight controls</option>
+<option value="footscan">FootScan</option>
+<option value="magnus">Wind tunnel</option>
+</optgroup>
+<optgroup label="More">
+<option value="ascent">Night flight</option>
+<option value="photography">Astrophotography</option>
+<option value="about">About me</option>
+<option value="contact">Contact</option>
+</optgroup></select></label></div>
+<div class="hops"><a class="quick-contact" href="#contact">Contact</a>
+<a id="prior" href="#top" aria-label="Previous section"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L10 6L16 12"/></svg></a>
+<a id="following" href="#schlieren" aria-label="Next section"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8L10 14L16 8"/></svg></a>
+</div></div><div class="route-meter"></div></div>
+<main>
+<section class="hero">
+<img fetchpriority="high" id="ridge" src="assets/ridge-light.webp" alt="">
+<header class="wrap">
+<a href="#top" class="brand" aria-label="Ian Flach, home"><svg viewBox="0 0 72 36" fill="currentColor" aria-hidden="true"><path d="M1 18 Q6 13 16 12 L33 11 Q34 3 36 2 Q38 3 39 11 L56 12 Q66 13 71 18 Q58 16 49 17 L38 18 L37 26 L45 32 Q36 36 27 32 L35 26 L34 18 L23 17 Q14 16 1 18Z"/></svg><span>Ian Flach</span></a>
+<nav id="nav" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#ascent">Astrophotography</a><a href="#about">About</a><a href="#contact" class="outline">Contact</a></nav>
+<button id="menu" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<div class="wrap intro">
+<div class="eyebrow"><i></i> Aerospace engineering <span class="school">Georgia Tech</span></div>
+<h1>Ian Flach</h1>
+<p>I’m designing a drone that could climb with its motors off. I also build test rigs, simulate flight and photograph the night sky.</p>
+<div class="actions"><a class="primary" href="#projects">View projects <svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 2v14M3 10l6 6 6-6"/></svg></a><a class="resume" href="ian-flach-resume.pdf" target="_blank" rel="noopener"><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 1h9l5 5v13H2ZM10 1v6h6M5 11h8M5 15h6"/></svg>Résumé</a></div>
+</div>
+<a class="airlink" href="#morphing-wing" aria-label="Explore the thermal glider design"><i></i>Thermal glider <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4L12 13M3 13H12V4"/></svg></a>
+<div class="wrap airbar">
+ <a href="#morphing-wing" class="climb"><svg width="23" height="24" viewBox="0 0 24 25" stroke="currentColor" stroke-width="1.25" fill="none" aria-hidden="true"><path d="M12 1V24M7 19L12 24L17 19"/></svg>Scroll to soar</a>
+ <button id="motion" type="button" aria-pressed="true"><svg width="15" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2h3v14H4zM11 2h3v14h-3z"/></svg><span>Motion on</span></button>
+ </div></section>
+<section id="projects" class="wrap block">
+<div class="project-index">
+<h2><span>Selected </span>projects</h2>
+<div class="shortcuts" aria-label="Jump to a project" role="navigation">
+<a href="#morphing-wing">Soaring drone</a><a href="#schlieren">Schlieren</a><a href="#ddp">Glider DDP</a><a href="#soaring">Flight controls</a><a href="#footscan">FootScan</a><a href="#magnus">Wind tunnel</a>
+</div>
+<label class="select jump"><select id="jump" aria-label="Jump to a project">
+<option value="" selected disabled>Jump to</option><option value="morphing-wing">Soaring drone</option><option value="schlieren">Schlieren imaging</option><option value="ddp">Glider DDP</option><option value="soaring">Flight controls</option><option value="footscan">FootScan</option><option value="magnus">Wind tunnel</option>
+</select></label>
+</div>
+<div class="project-list">
+<div class="altitude" aria-hidden="true"></div>
+<article class="project" id="morphing-wing">
+ <div class="focus-plane">
+ <div class="project-name"><div class="tag"><b class="ordinal">01</b>Personal project <span>/</span> Aircraft design</div><h3>A thermal-soaring drone</h3>
+ <p>I modeled this 2 m glider in SolidWorks. The goal is to keep a camera trained on one spot while the aircraft circles in rising air, the way a hawk does.</p></div>
+ <div class="cadstage" data-on="0">
+ <div class="cadbar"><span>SolidWorks &nbsp; / &nbsp; <span id="plane-view">Assembly</span></span><button type="button" data-group="drawings" aria-label="Enlarge the full SolidWorks drawing">Full sheet <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg></button></div>
+ <div class="cadview">
+ <i class="sight" aria-hidden="true"></i>
+ <img data-media="glider-iso.webp" alt="My SolidWorks assembly viewed from above. The long, curved wing carries two propellers. A fan-shaped tail sits behind the center pod.">
+ <img data-media="glider-front.webp" class="nose" alt="Front view of the camera mount between the propellers.">
+ <svg viewBox="0 0 700 444" fill="none" aria-hidden="true" class="leaders">
+ <g><path d="M452 207L518 77H628"/><circle cx="452" cy="207" r="4"/></g>
+ <g><path d="M305 181L260 50H177"/><circle cx="305" cy="181" r="4"/></g>
+ <g><path d="M349 274L240 392H84"/><circle cx="349" cy="274" r="4"/></g></svg>
+ <button class="pin" data-pin="0" aria-label="Explore the twisting tail" aria-pressed="true" style="--x:64.57%;--y:46.62%"></button>
+ <button class="pin" data-pin="1" aria-label="Explore the folding propellers" aria-pressed="false" style="--x:43.57%;--y:40.77%"></button>
+ <button class="pin" data-pin="2" aria-label="Explore the camera gimbal" aria-pressed="false" style="--x:43.5%;--y:67.8%"></button>
+ <div class="cadlabel" style="left:74%;top:17.4%">Twisting tail</div>
+ <div class="cadlabel" style="left:25%;top:11.3%">Folding props</div>
+ <div class="cadlabel" style="left:12%;top:88.3%">Camera gimbal</div>
+ </div>
+ <div class="cadbase"><a href="soaring-drone.pdf" class="drone-sheet text-link" target="_blank" rel="noopener">Drawing PDF</a><span>Concept &nbsp; / &nbsp; 2 m span</span></div>
+ </div>
+ <div class="parts" role="group" aria-label="Explore the design">
+ <button type="button" data-part="0" aria-pressed="true"><i>01</i><span>Morphing and twisting tail<small>The tail would spread like a fan to change its area and twist to steer the glider.</small></span></button>
+ <button type="button" data-part="1" aria-pressed="false"><i>02</i><span>Folding propellers<small>Both propellers would fold against their nacelles to cut drag during the glide.</small></span></button>
+ <button type="button" data-part="2" aria-pressed="false"><i>03</i><span>Three-axis gimbal<small>A gimbal under the nose would keep the camera aimed at a fixed point as the glider banks and circles.</small></span></button>
+ </div></div>
+</article>
+
+<article class="project" id="schlieren">
+<div class="project-name"><div class="tag"><b class="ordinal">02</b>Personal build <span>/</span> Optics</div>
+<h3>Schlieren imaging</h3></div>
+<div class="visual optics">
+<div class="viewer-head"><span class="small">Schlieren</span><div class="switch" role="group" aria-label="Schlieren view"><button data-opt="clip" aria-pressed="true">Footage</button><button data-opt="rays" aria-pressed="false">Optics</button></div></div>
+<div id="clip">
+<video data-media="schlieren.mp4" data-poster="plume.jpg" aria-label="Silent schlieren footage of warm air moving above a hand and a flame" controls playsinline muted preload="none"></video>
+<div class="viewer-foot"><span>Flow visualization</span><button type="button" class="cue" id="cue"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1L11 6L2 11Z"/></svg>Play from 0:10</button></div>
+</div>
+<div id="rays" hidden>
+<canvas id="optics" role="img" aria-label="Light reflects from a concave mirror toward a knife edge in front of the camera. Warm air deflects some of the rays."></canvas>
+<div class="viewer-foot"><span>Illustration</span><div class="switch" role="group" aria-label="Air conditions"><button data-heat="off" aria-pressed="false">Still air</button><button data-heat="on" aria-pressed="true">Heat on</button></div></div>
+</div></div>
+<div class="copy">
+<p>I built a single-mirror schlieren setup to film moving air without smoke. You can see heat rising from my hand, then watch the plume curl above a flame.</p>
+<p>I placed a knife edge where the mirror focuses light in front of the camera. As warm air bends the light, the blade blocks more or less of it. Those differences appear as light and dark streaks.</p>
+<button type="button" class="text-link" data-group="mirror">See the optical layout</button></div></article>
+<article class="project" id="ddp">
+<div class="project-name"><div class="tag"><b class="ordinal">03</b>Autonomous flight <span>/</span> Georgia Tech</div>
+<h3>Ridge crossing with DDP</h3></div>
+<div class="visual flight">
+<div class="viewer-head"><span class="small">Skywalker X8</span><div class="switch" role="group" aria-label="Flight plan view"><button data-plan="replay" aria-pressed="true">Flight</button><button data-plan="costs" aria-pressed="false">Cost</button><button data-plan="compare" aria-pressed="false">Compare</button></div></div>
+<div id="replay">
+<canvas id="path" role="img" aria-label="Simulated glider path circling in a thermal and crossing a ridge"></canvas>
+<div class="playback"><button type="button" id="play" aria-label="Play flight" title="Play or pause the flight"><svg width="19" height="19" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M5 3 19 11 5 19Z"/></svg></button><input type="range" id="time" min="0" max="814" value="718" aria-label="Flight time"><output for="time" id="clock">71.8 s</output><output id="clear">24.27 m AGL</output></div>
+<div class="checkpoints" role="group" aria-label="Jump to a point in this simulated flight">
+<button data-point="peak" type="button"><span>Peak altitude</span><b></b></button>
+<button data-point="low" type="button"><span>Min. clearance</span><b></b></button>
+<button data-point="end" type="button"><span>Horizontal miss</span><b></b></button>
+</div>
+<div class="viewer-foot mode-row"><span>Simulated flight</span><label class="select"><select id="model" aria-label="Choose flight controller"><option value="full" selected>Full-flight DDP</option><option value="mpc">DDP-MPC</option><option value="mppi">MPPI · tuned</option><option value="mppi_baseline">MPPI · baseline</option></select></label></div>
+</div>
+<div id="compare" hidden>
+<div class="compare-head"><h4>Four simulated flights</h4><p>The tick marks the <strong>20 m</strong> clearance limit. Select a run to inspect its lowest pass.</p></div>
+<table><thead><tr><th scope="col">Controller</th><th scope="col">Clearance</th><th scope="col">Miss</th></tr></thead><tbody id="runs"></tbody></table>
+<p class="compare-note">Miss is the horizontal distance to the target at the end of the flight.</p></div>
+<div id="costs" hidden>
+<canvas id="costPlot" role="img" aria-label="DDP reduced the cost from 3,999.97 to 1,505.76 over 31 accepted updates."></canvas>
+<div class="playback"><label for="iteration">Update</label><input type="range" id="iteration" min="0" max="31" value="31" aria-label="Accepted DDP updates"><output id="stepCount" for="iteration">31 / 31</output></div>
+<div class="viewer-foot mode-row"><output id="score" for="iteration"></output><output id="saving" for="iteration"></output></div>
+</div></div>
+<div class="copy">
+<p>Could a glider cross a ridge and reach a waypoint 56 m above launch without a motor? I started the simulated X8 on a route that circled in a thermal to gain altitude.</p>
+<p>I used differential dynamic programming (DDP) in MATLAB to refine the elevator and aileron commands over 81.4 seconds. I penalized large inputs, low passes and errors at the waypoint.</p>
+<p>The X8 finished <strong>0.50 m</strong> from the waypoint horizontally and 0.30 m below it. It cleared the terrain by at least <strong>24.27 m</strong>.</p>
+<button type="button" class="text-link" data-group="ddp">View DDP plots</button>
+</div></article>
+<article class="project" id="soaring">
+<div class="project-name"><div class="tag"><b class="ordinal">04</b>Flight controls <span>/</span> MATLAB</div>
+<h3>Replanning in flight</h3></div>
+<div class="visual ridge">
+<div class="viewer-head"><span class="small">Ridge crossing</span><div class="switch" role="group" aria-label="MPPI run"><button data-run="mppi_baseline" aria-pressed="false">Baseline</button><button data-run="mppi" aria-pressed="true">Tuned</button></div></div>
+<canvas id="profile" role="img" aria-label="Clearance above the terrain from 68 to 78 seconds. The dashed line marks the 20 meter requirement."></canvas>
+<div class="viewer-foot readouts"><span>Min. clearance</span><span id="mpcLow">DDP-MPC 24.43 m</span><output id="mppiLow" aria-live="polite"></output></div>
+</div>
+<div class="copy">
+<p>I compared two ways to follow the glider’s route in changing winds. DDP-MPC refined a single control sequence. MPPI sampled 193 possible sequences. Both looked two seconds ahead and updated the controls every half second.</p>
+<p>The first MPPI run missed my 20 m clearance requirement. I penalized abrupt control changes and reran it with the same random seed. Minimum clearance rose from <strong>15.93 m to 24.47 m</strong>.</p>
+<button class="text-link" data-group="report" type="button">View comparison plots</button>
+</div></article>
+<article class="project" id="footscan">
+<div class="project-name"><div class="tag"><b class="ordinal">05</b>Personal project <span>/</span> iOS prototype</div>
+<h3>FootScan for iPhone</h3></div>
+<div class="visual foot">
+<div class="viewer-head"><span class="small">TrueDepth scan</span><div class="switch" role="group" aria-label="Scan perspective"><button data-view="0" aria-pressed="true">3D</button><button data-view="1" aria-pressed="false">Sole</button><button data-view="2" aria-pressed="false">Side</button></div></div>
+<canvas id="cloud" tabindex="0" aria-label="3D foot scan. Drag or use the arrow keys to rotate."></canvas>
+<div class="viewer-foot"><span>Drag to rotate</span><span>2,821 points</span></div>
+</div>
+<div class="copy">
+<p>Could I scan a foot for a custom insole using just an iPhone? I tested the rear LiDAR sensor and the front TrueDepth camera. TrueDepth captured more detail along the sole.</p>
+<p>I combined 15 depth frames into a <strong>2,821-point scan</strong> and built a live guide to flag gaps as I moved the phone. Drag the scan to inspect the arch and heel.</p>
+<button class="text-link" data-group="guide" type="button">See the coverage guide</button></div></article>
+<article class="project" id="magnus">
+<div class="project-name"><div class="tag"><b class="ordinal">06</b>Experimental methods <span>/</span> Georgia Tech</div>
+<h3>Magnus effect test rig</h3></div>
+<div class="visual rig">
+<div class="viewer-head"><span class="small">Wind tunnel</span><div class="switch" role="group" aria-label="Cylinder rig view"><button data-bench="setup" aria-pressed="true">Test</button><button data-bench="assembly" aria-pressed="false">Schematic</button></div></div>
+<div id="setup">
+<div class="pair">
+<button type="button" data-group="prototype" aria-label="Enlarge the cylinder rig photograph"><img loading="lazy" data-media="prototype.jpg" alt="White cylinder with printed end caps and a red mount on a workbench"></button>
+<video data-media="rig.mp4" data-poster="speed.jpg" aria-label="Silent test footage of the cylinder spinning with a handheld tachometer aimed at it" muted playsinline controls preload="none"></video>
+</div>
+<div class="viewer-foot"><span>Assembled rig</span><span>Speed check &middot; 00:14</span></div>
+</div>
+<div id="assembly" hidden>
+<canvas id="rig" role="img" aria-label="Conceptual side view of the cylinder, end caps, shaft, and physical stops."></canvas>
+<div class="viewer-foot"><span>Illustration</span><div class="switch" role="group" aria-label="Shaft restraint"><button data-stop="off" aria-pressed="false">Original</button><button data-stop="on" aria-pressed="true">With stops</button></div></div>
+</div></div>
+<div class="copy">
+<p>I designed a wind tunnel rig to measure lift and drag on a spinning cylinder. I 3D-printed the end caps and mount, then tested the cylinder above <strong>5,000 rpm</strong>.</p>
+<p>Vibration made the force readings noisy. I added stops to limit shaft movement and averaged short sections of data at each test condition. The lift-to-drag ratio peaked near 1.9, though I trust the trend more than the exact peak.</p></div></article>
+</div></section>
+<section id="ascent" aria-label="From the mountains to the night sky">
+<div class="night-stage">
+<div class="frames">
+<img data-media="acadia.webp" loading="lazy" alt="The Milky Way above a forested ridge in Acadia">
+<img class="galaxy" data-media="andromeda.webp" loading="lazy" alt="The Andromeda Galaxy">
+<img data-media="orion.webp" loading="lazy" alt="The Orion Nebula">
+</div>
+<div class="wrap sky-label">
+<div class="skytext"><div class="eyebrow"><i></i>Astrophotography</div>
+<button type="button" class="show-sky" aria-label="View the featured photograph"><span>Milky Way over Acadia</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4H16V16"/></svg></button></div>
+<div class="night-selection" role="group" aria-label="Featured photograph">
+<button data-night="0" aria-label="Milky Way over Acadia" aria-pressed="true">01</button><button data-night="1" aria-label="Andromeda Galaxy" aria-pressed="false">02</button><button data-night="2" aria-label="Orion Nebula" aria-pressed="false">03</button>
+</div>
+</div></div></section>
+
+<section id="photography" class="block"><div class="wrap">
+<div class="photo-title"><h2>Astrophotography</h2><p>From the coast of Maine to the dust lanes of Andromeda.</p></div>
+<div id="tiles" class="tiles"></div>
+<button type="button" id="more" class="outline" aria-controls="tiles" aria-expanded="false">View all 12 photographs</button>
+</div></section>
+<section id="about" class="wrap block about">
+<div><div class="eyebrow"><i></i> About me</div><h2>Printing lighter wings</h2></div>
+<div><p>I’m an aerospace engineering student at Georgia Tech with a minor in physics. When I wanted to make lighter wings, I fitted my 3D printer with an all-metal hot end and built a ventilated enclosure so I could print with foaming PLA.</p>
+<p>In the lab, I’ve worked on fuel test equipment, high-speed spray imaging and thermal monitoring for an electric aircraft. For my master’s thesis, I plan to study whether internal structures inspired by bird bones could make printed wings lighter.</p>
+<a class="text-link resume" target="_blank" rel="noopener" href="ian-flach-resume.pdf">View my résumé</a></div>
+</section>
+</main>
+<footer id="contact"><div class="wrap"><div class="eyebrow"><i></i> Contact</div>
+<div class="address"><a href="mailto:iflach3@gatech.edu" class="email">iflach3@gatech.edu</a>
+<button type="button" id="copyEmail" aria-label="Copy email address"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M14 5V4Q14 2 12 2H4Q2 2 2 4V12Q2 14 4 14H5"/></svg><span>Copy email</span></button><span id="copyResult" role="status" class="sr"></span></div>
+<div class="bottom"><span>© Ian Flach</span><a href="https://www.linkedin.com/in/ian-flach-292138214/">LinkedIn</a><a href="https://www.instagram.com/ians_astro/">Instagram</a><a href="#top">Back to top</a></div></div></footer>
+<dialog id="lightbox" aria-labelledby="imageTitle">
+<div class="light-head"><span id="count"></span><div class="light-actions"><button type="button" id="zoom" aria-label="Zoom in" aria-pressed="false">Zoom in</button><button id="close" aria-label="Close viewer" aria-keyshortcuts="Escape">Close <span aria-hidden="true">×</span></button></div></div>
+<div id="stage" tabindex="0" aria-label="Image viewer"><img id="full" alt=""></div>
+<div class="light-info"><div><h3 id="imageTitle"></h3><p id="imageNote"></p></div><div class="controls"><button id="prev" aria-keyshortcuts="ArrowLeft">Previous</button><button id="next" aria-keyshortcuts="ArrowRight">Next</button></div></div>
+</dialog>
+</body></html>
